@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Luthier · Concepción</title>
+<meta name="description" content="Casa Luthier — Comer con identidad, beber local y quedarse un rato más. Ongolmo 155, Barrio Plaza Perú, Concepción.">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="img/logo-negro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --negro:#0e0e0e; --tinta:#161616; --papel:#f6f4ef; --blanco:#ffffff;
+    --gris:#6b6b6b; --linea:#d9d6cf; --suave:#9a958c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Montserrat",system-ui,sans-serif;background:var(--papel);color:var(--tinta);
+       font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+       padding:18px 28px;transition:background .35s, padding .35s}
+  .nav.solida{background:rgba(14,14,14,.94);backdrop-filter:blur(8px);padding:12px 28px}
+  .nav img{height:26px;opacity:0;transition:opacity .35s}
+  .nav.solida img{opacity:1}
+  .nav ul{list-style:none;display:flex;gap:28px}
+  .nav a{color:var(--papel);text-decoration:none;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
+  .nav a:hover{opacity:.6}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100svh;background:var(--negro);color:var(--papel);display:flex;flex-direction:column;
+        align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative}
+  .hero .logo{width:min(560px,82vw);margin-bottom:56px}
+  .lema{font-size:.72rem;letter-spacing:.55em;text-transform:uppercase;line-height:2.4;font-weight:400;color:#cfcac0}
+  .lema b{font-weight:700;color:var(--papel)}
+  .hero .cta{margin-top:56px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-block;border:1px solid var(--papel);color:var(--papel);text-decoration:none;
+       padding:14px 30px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;font-weight:500;transition:.25s}
+  .btn:hover,.btn.lleno{background:var(--papel);color:var(--negro)}
+  .btn.lleno:hover{background:transparent;color:var(--papel)}
+  .bajar{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(#cfcac0,transparent)}
+
+  /* ---------- SECCIONES ---------- */
+  section{padding:110px 24px}
+  .contenedor{max-width:1080px;margin:0 auto}
+  .titulo{display:inline-block;font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;font-weight:500;
+          padding-bottom:10px;border-bottom:3px solid currentColor;margin-bottom:22px}
+  .bajada{color:var(--gris);font-size:.95rem;max-width:520px}
+
+  /* ---------- FOTO ---------- */
+  .foto{height:62vh;min-height:340px;background:#2a1d14 url(img/plato.jpg) center/cover no-repeat;position:relative}
+  .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,14,14,.35),rgba(14,14,14,.15) 40%,rgba(14,14,14,.55))}
+  .foto p{position:absolute;z-index:1;bottom:36px;left:0;right:0;text-align:center;color:var(--papel);
+          font-size:.7rem;letter-spacing:.5em;text-transform:uppercase}
+
+  /* ---------- CARTA ---------- */
+  #carta{background:var(--blanco)}
+  .tabs{display:flex;gap:0;margin:48px 0 8px;border-bottom:1px solid var(--linea);position:sticky;top:50px;background:var(--blanco);z-index:5}
+  .tab{flex:0 0 auto;background:none;border:0;cursor:pointer;font:inherit;font-size:.74rem;letter-spacing:.38em;
+       text-transform:uppercase;padding:18px 26px 16px;color:var(--suave);border-bottom:3px solid transparent;margin-bottom:-1px;font-weight:500}
+  .tab[aria-selected="true"]{color:var(--tinta);border-color:var(--tinta)}
+  .indice{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 10px}
+  .indice a{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--gris)}
+  .indice a:hover{color:var(--tinta)}
+  .panel[hidden]{display:none}
+  .grupos{columns:2;column-gap:72px}
+  .grupo{break-inside:avoid;padding:46px 0 6px}
+  .grupo h3{font-size:.9rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.3;
+            padding-bottom:9px;border-bottom:3px solid var(--tinta);display:inline-block;margin-bottom:6px}
+  .grupo h4{font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);margin:22px 0 2px}
+  .nota{font-size:.78rem;color:var(--gris);margin:8px 0 4px}
+  .item{padding:16px 0;border-bottom:1px solid #eeebe5}
+  .item:last-child{border-bottom:0}
+  .fila{display:flex;align-items:baseline;gap:14px}
+  .nombre{font-size:.86rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+  .puntos{flex:1;border-bottom:1px dotted #c9c4ba;transform:translateY(-4px)}
+  .precio{font-size:.86rem;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+  .desc{font-size:.84rem;color:#4a4a4a;margin-top:4px;max-width:420px}
+  .marida{font-size:.7rem;font-weight:700;letter-spacing:.06em;margin-top:6px}
+  .marida::before{content:"";display:inline-block;width:14px;height:1px;background:var(--tinta);vertical-align:middle;margin-right:8px}
+  .simple .item{padding:9px 0;border:0}
+  .lista{font-size:.82rem;color:#4a4a4a;list-style:none;margin-top:8px}
+  .lista li{padding:3px 0}
+  .lista li::before{content:"·  "}
+  .franja{background:var(--tinta);color:var(--papel);display:inline-block;font-size:.66rem;letter-spacing:.22em;
+          text-transform:uppercase;padding:5px 10px;margin-top:4px;font-weight:500}
+
+  /* ---------- HORARIO / VISITA ---------- */
+  #visita{background:var(--negro);color:var(--papel)}
+  #visita .bajada{color:#a9a49a}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:46px}
+  .horas div{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid #2e2e2e}
+  .horas span:first-child{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase}
+  .horas span:last-child{font-size:1rem;letter-spacing:.18em;font-weight:700}
+  .dir{font-size:1.2rem;font-weight:300;line-height:1.6;letter-spacing:.02em}
+  .dir small{display:block;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:#a9a49a;margin-bottom:12px}
+  .mapa{margin-top:28px;aspect-ratio:16/10;width:100%;border:0;filter:grayscale(1) contrast(1.05) invert(.92) hue-rotate(180deg)}
+  .acciones{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+
+  footer{background:var(--negro);color:#8a857c;text-align:center;padding:60px 24px 48px;border-top:1px solid #222}
+  footer img{width:180px;margin:0 auto 22px;opacity:.85}
+  footer p{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase}
+
+  /* aparecer suave */
+  .rev{opacity:0;transform:translateY(18px);transition:opacity .8s ease, transform .8s ease}
+  .rev.ver{opacity:1;transform:none}
+
+  @media (max-width:820px){
+    .nav ul{gap:18px}
+    .nav a{font-size:.62rem;letter-spacing:.2em}
+    .grupos{columns:1}
+    .dos{grid-template-columns:1fr;gap:56px}
+    section{padding:84px 22px}
+    .tab{padding:16px 18px 14px;font-size:.68rem}
+  }
+  @media (max-width:480px){
+    .nav{padding:14px 18px}.nav.solida{padding:10px 18px}
+    .nav img{height:20px}
+    .lema{letter-spacing:.38em;font-size:.64rem}
+  }
+  @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#inicio" aria-label="Inicio"><img src="img/logo-blanco.png" alt="Casa Luthier"></a>
+  <ul>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#visita">Visítanos</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="inicio">
+  <img class="logo" src="img/logo-blanco.png" alt="Casa Luthier">
+  <p class="lema">Comer con identidad<br>Beber local<br><b>Quedarse un rato más</b></p>
+  <div class="cta">
+    <a class="btn lleno" href="#carta" data-tab="cocina">Carta cocina</a>
+    <a class="btn" href="#carta" data-tab="barra">Carta barra</a>
+  </div>
+  <span class="bajar" aria-hidden="true"></span>
+</header>
+
+<section id="carta">
+  <div class="contenedor">
+    <h2 class="titulo rev">La carta</h2>
+    <p class="bajada rev">Cocina del Biobío y cerveza hecha con oficio y cariño. Cada plato trae sugerida la cerveza de la casa que mejor lo acompaña.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-cocina" aria-controls="cocina" aria-selected="true">Cocina</button>
+      <button class="tab" role="tab" id="t-barra" aria-controls="barra" aria-selected="false">Barra</button>
+    </div>
+
+    <div class="panel" id="cocina" role="tabpanel" aria-labelledby="t-cocina"></div>
+    <div class="panel" id="barra" role="tabpanel" aria-labelledby="t-barra" hidden></div>
+  </div>
+</section>
+
+<div class="foto"><p>Ongolmo 155 · Concepción</p></div>
+
+<section id="visita">
+  <div class="contenedor">
+    <h2 class="titulo rev">Visítanos</h2>
+    <p class="bajada rev">Te esperamos en el Barrio Plaza Perú.</p>
+    <div class="dos">
+      <div class="horas rev">
+        <div><span>Lunes a jueves</span><span>13:00 – 01:00</span></div>
+        <div><span>Viernes y sábado</span><span>13:00 – 02:00</span></div>
+        <div><span>Domingo</span><span>13:00 – 21:00</span></div>
+      </div>
+      <div class="rev">
+        <p class="dir"><small>Dirección</small>Ongolmo 155<br>Barrio Plaza Perú, Concepción</p>
+        <div class="acciones">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ongolmo+155+Concepcion+Chile" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+        <iframe class="mapa" loading="lazy" title="Mapa Casa Luthier"
+          src="https://www.google.com/maps?q=Ongolmo+155,+Concepci%C3%B3n,+Chile&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo-blanco.png" alt="Casa Luthier">
+  <p>Aquí la cerveza se hace con oficio y cariño</p>
+</footer>
+
+<script>
+/* ======================= CARTA ======================= */
+/* Formato de cada ítem: [nombre, precio, descripción, maridaje] */
+const COCINA = [
+  {t:"Para empezar", sub:"Nuestra tierra", items:[
+    ["Empanada carnívora",4600,"Desmechada jugosa con un sofrito y queso mantecoso.","Luna Roja · Irish Red"],
+    ["Croqueta de coliflor asada",9900,"Con queso mantecoso y salsa de champiñones.","Desierto · Summer Kölsch"],
+    ["Croqueta de prieta",10900,"Sobre pebre de pera, apio y cremoso de queso azul.","Caja Negra · English Porter"],
+    ["Zanahorias asadas",8900,"Sobre queso de yogurt, pistachos, semillas de mostaza encurtidas, alcaparras y migas de pan tostado.","Gran Cranberry · Fruit Beer"],
+    ["Palta reina",9900,"Palta rellena con pollo asado, mayonesa casera y pebre de apio.","Gastando Lúpulos · IPA"],
+  ]},
+  {t:"Para empezar", sub:"Nuestro mar", items:[
+    ["Vaso caletero",6900,"Mariscal de bar, con leche de tigre atomatada, mariscos frescos y una cubierta crocante.","Desierto · Summer Kölsch"],
+    ["Empanada caletera",3900,"Queso y lo mejor de la costa del Biobío rellenando esta clásica empanada frita. Acompañada con pebre de piure.","Desierto · Summer Kölsch"],
+    ["Croqueta de mar",9900,"Con machitas de nuestras costas sobre pesto de pimentón.","Tornado · Hazy IPA"],
+    ["Empanada pituca",4600,"Camarones ecuatorianos al ajillo con queso fundido.","Tornado · Hazy IPA"],
+    ["Empanada navajuela",3900,"Con queso mantecoso y sofrito de cebolla, acompañada con salsa verde.","Gastando Lúpulos · IPA"],
+  ]},
+  {t:"Tablas y compartidos", items:[
+    ["Fiambres y quesos",16900,"Una selección de fiambres y quesos del Biobío, nuestro “plato de la casa” y encurtidos caseros.","Luna Roja · Irish Red"],
+    ["Pichanga",18900,"Arrollado huaso, malaya, queso mantecoso, palta, aceitunas y encurtidos, sobre pesto de pimentones asados y nuestro “plato de la casa”.","Gastando Lúpulos · IPA"],
+    ["Pescados y fritas",14900,"Calugas de merluza austral con batido crocante y las infaltables papas caseras.","Desierto · Summer Kölsch"],
+    ["Pernil asado",19900,"Pernil entero y asado con su cuero crocante, papas cocidas, cebolla en escabeche, mayo y ají. Para compartir y disfrutar con hambre de verdad.","Copacabana · Imperial Stout"],
+  ]},
+  {t:"Chorrillanas", nota:"Base de papas fritas 100% naturales", items:[
+    ["No tan clásica",17900,"Nuestra versión de siempre, con mechada de la casa, queso y cebolla asada.","Gastando Lúpulos · IPA"],
+    ["Veggie",16900,"Sabrosas y en salsa de queso, champiñones salteados, crema ácida y ciboulette.","Tornado · Hazy IPA"],
+    ["Playera",16900,"De nuestro mar, con machitas y choritos al ajillo, salsa cremosa y ciboulette.","Desierto · Summer Kölsch"],
+    ["Especial pollo",17500,"Pollo asado desmenuzado con salsa de mostaza y miel, mostaza encurtida y cebollín verde.","Tornado · Hazy IPA"],
+  ]},
+  {t:"Panes y sánguches", nota:"Todos incluyen papas fritas 100% naturales y lactonesa", items:[
+    ["Barros cabra",12900,"Desmechada bien jugosa y cubierta con queso de cabra fundido, encebollado chileno y mayo casera.","Luna Roja · Irish Red"],
+    ["Churrasco marino",12900,"Merluza austral frita, tártara de algas, cítrica de cebollín, chancho en piedra y mayo casera.","Desierto · Summer Kölsch"],
+    ["De pollo salteado",11900,"Al ajillo, jugoso y lleno de sabor, con la combinación que más te guste.","Desierto · Summer Kölsch"],
+    ["Hamburguesa.cl",12900,"Nuestro blend de tapapecho y longaniza artesanal, con la combinación que prefieras.","Gastando Lúpulos · IPA"],
+    ["Churrasco",12900,"De lomo liso a la plancha con ajo y la combinación que prefieras.","Luna Roja · Irish Red"],
+  ], lista:{t:"Combinaciones", l:["Completo","Luco","Italiano","Champiñones, cebolla caramelizada, queso","Chilena, con pebre de escabeches, queso fundido y mayo casera","Chacarero"]}},
+  {t:"Los platos", items:[
+    ["Albóndigas de la casa",12900,"De vacuno, sobre crema de tomates asados y gratín de queso mantecoso.","Luna Roja · Irish Red"],
+    ["Pastel de choclo",14900,"El de siempre, pero… con pino de mechada y ensalada chilena.","Luna Roja · Irish Red"],
+    ["Merluza austral frita",14900,"Apanada y sabrosa, con el acompañamiento que elijas.","Desierto · Summer Kölsch"],
+    ["Plateada al horno",16900,"De vacuno, en cocción lenta como antes, con la clásica preparación del maestro.","Caja Negra · English Porter"],
+    ["Mariscal caliente",15900,"Variedad de mariscos cocinados en un caldo intenso y reconfortante.","Desierto · Summer Kölsch"],
+    ["Costillar ahumado",16900,"De chancho, al horno y en su preparación clásica.","Copacabana · Imperial Stout"],
+    ["De filete de vacuno",16900,"A la segura. Un protagonista siempre.","Caja Negra · English Porter"],
+  ], lista:{t:"Acompañamientos · sin costo adicional", l:["Papas fritas","Papas cocidas","Pastelera de choclo","Puré de zapallo camote","Arroz caldoso de mariscos","Arroz cremoso de champiñones","Acompañamiento a lo pobre: $2.000"]}},
+  {t:"Ensaladas de estación", nota:"Base César o base mixta y proteína a elección", items:[
+    ["Croqueta de coliflor",10900,"","Desierto · Summer Kölsch"],
+    ["Camarones al ajillo",10900,"","Tornado · Hazy IPA"],
+    ["Queso de cabra",10900,"","Gran Cranberry · Fruit Beer"],
+  ]},
+  {t:"Postres", items:[
+    ["Leche asada",5500],["Arroz con leche",4900],["Pie de limón",5900],
+  ]},
+];
+
+const BARRA = [
+  {t:"Cervezas de la casa", items:[
+    ["Desierto · Summer Kölsch 4,8°",4500,"Clara, fresca y de final seco. Pensada para el calor y la mesa compartida."],
+    ["Luna Roja · Irish Red Ale 4,8°",5500,"Cobriza y equilibrada, con notas maltosas suaves, bizcocho, de buen beber."],
+    ["Copacabana · Imperial Stout 8,0°",6000,"Oscura, intensa y de cuerpo robusto. Para beber con calma."],
+    ["Hazy Tornado · Hazy IPA 6,2°",6000,"Nubosa y jugosa, con aromas tropicales marcados y textura sedosa."],
+    ["Gastando Lúpulos · IPA 5,4°",6000,"Intensa y aromática, con protagonismo del lúpulo y carácter directo."],
+    ["Gran Cranberry · Fruit Beer 3,7°",5000,"Con adición de cranberry 100% natural. Color rosado intenso y notas afrutadas."],
+    ["Caja Negra · English Porter 4,8°",5500,"Marrón oscuro, perfil maltoso, notas a caramelo y grano tostado."],
+    ["Doble Vida · 5% licor de cereza 6,2°",6000,"Negra, brillante, con 5% de licor de cereza. De alto impacto. No te arrepentirás."],
+    ["Nada Personal · Sin alcohol 0,4°",5000,"Todo el sabor de una auténtica cerveza, pero sin alcohol."],
+  ], franja:"Consulta por nuestras cervezas especiales de temporada"},
+  {t:"Cócteles con cerveza", items:[
+    ["Pomekölsch",7100,"Desierto Summer Kölsch, gin, jugo de pomelo y flor de sauco."],
+    ["Beergroni",7100,"Luna Roja Irish Red Ale, vermouth rosso, Campari y gin."],
+    ["El mejor invento de Eric",7100,"Copacabana Stout, licor de café, cacao, café espresso y vodka."],
+  ]},
+  {t:"Coctelería de autor", items:[
+    ["Huesillo",7000,"Pisco huesillo, almíbar de mote, cítricos y especias."],
+    ["Sangría de la casa",7000,"Vino país, pisco, licor y jugo de naranja."],
+    ["Trago de la abuela",7000,"Pisco, vino país, licor de frambuesa y amargo."],
+    ["La rosa sureña",7000,"Vodka, licor de frambuesa, vino y leche condensada. Suave y nostálgica."],
+  ]},
+  {t:"Cítricos y refrescantes", nota:"Agrega sabores", items:[
+    ["Daiquiri",6600,"Ron, limón, almíbar. Pídelo con sabores."],
+    ["Margarita",7100,"Tequila, limón, triple sec."],
+    ["Caipiriña",6000,"Cachaça, limón, almíbar."],
+    ["Caipiroska",6000,"Vodka, limón, almíbar."],
+    ["Cosmopolitan",6600,"Vodka, triple sec, cranberry y limón."],
+    ["Paloma",7500,"Tequila, pomelo, almíbar y soda."],
+    ["Mojito",7500,"Ron, limón, menta fresca, almíbar y soda. Consulta sabores."],
+    ["Mula de Moscú",8500,"Vodka, limón y ginger beer. Picante y refrescante. Variedades disponibles."],
+    ["Sour",5500,"Limón y almíbar."],
+  ]},
+  {t:"Clásicos, amargos y aperitivos", items:[
+    ["Negroni",7100,"Gin, vermouth rosso y Campari. Intenso y elegante. Un clásico que no falla."],
+    ["Boulevardier",6600,"Bourbon, vermouth rosso y Campari."],
+    ["Hanky Panky",6600,"Campari, vermouth rosso y Fernet."],
+    ["Old Fashioned",6600,"Bourbon, azúcar rubia y amargo."],
+    ["Manhattan",6600,"Bourbon, vermouth rosso y amargo."],
+    ["Godfather",6600,"Whisky y amaretto."],
+    ["Clavo oxidado",6600,"Whisky y Drambuie."],
+    ["Ruso negro",7100,"Vodka y licor de café."],
+    ["Dry Martini",7100],
+    ["Vaina",6000],
+  ]},
+  {t:"Cremosos", items:[
+    ["Alexander",7100,"Bourbon, licor de cacao y crema."],
+    ["Ruso blanco",7100,"Vodka, licor de café y crema."],
+    ["Espresso Martini",7500,"Vodka, licor de café y espresso."],
+    ["Colada",7100,"Ron y crema de coco. Dulce y veraniega. Consulta sabores."],
+  ]},
+  {t:"Spritz", simple:true, items:[
+    ["Aperol",6600],["Ramazzotti",6600],["Ramazzotti Violetto",6600],["Chambord",9300],["St-Germain",9300],
+  ]},
+  {t:"Los Collins", nota:"Base limón, almíbar y soda · $7.100", lista:{l:["Tom, gin","John, scotch","Jean, St-Germain","Juan, tequila"]}},
+  {t:"Destilados", sub:"Pisco", simple:true, items:[
+    ["Alto 35°",5500],["Alto 40° Reserva",6000],["Alto 40° Transparente",6000],["Gobernador 35° Especial",6000],
+    ["Mistral 35°",5500],["Mistral Nobel",8200],["Mistral Barrica Tostada",7100],["Mal Paso Pedro Jiménez",6000],
+    ["Mal Paso 35°",5500],["Fundo Los Nichos 35°",6600],["Fundo Los Nichos 40°",7700],["Horcón Quemado",7100],
+    ["Bou Barroeta · Cofradía",8500],["Bou · Legado",8500],
+  ]},
+  {t:"Destilados", sub:"Gin", simple:true, items:[
+    ["Tanqueray London Dry",7100],["Tanqueray Sevilla",7700],["Tanqueray Ten",9900],["Hendrick's",9300],
+    ["Bombay Sapphire",7100],["Beefeater Pink",7100],["Tropical Gin",7000],
+  ]},
+  {t:"Destilados", sub:"Ron y vodka", simple:true, items:[
+    ["Havana Club Especial",5500],["Havana Club Reserva",6600],
+    ["Stolichnaya",5400],["Absolut",6000],["Grey Goose",8200],
+  ]},
+  {t:"Destilados", sub:"Whisky", simple:true, items:[
+    ["Jack Daniel's N°7",8200],["Jack Honey",8200],["Jim Beam",8200],["Jameson",6600],
+    ["Johnnie Walker Red",6100],["Johnnie Walker Black",9300],["Johnnie Walker 18 años",9500],
+    ["Grant's",6100],["Chivas 12 años",9900],["The Glenlivet",9800],
+  ]},
+  {t:"Destilados", sub:"Tequila y especiales", simple:true, items:[
+    ["Don Julio",9600],["José Cuervo",4800],["José Cuervo Reposado",5400],
+    ["Bitter Araucano",5000],["Campari",5500],["Fernet Branca",6000],["Jägermeister",6900],["Baileys",6900],
+  ]},
+  {t:"Mocktails", nota:"Sin alcohol, con carácter", items:[
+    ["Holy Mary",6500,"Tomate, limón, apio y especias."],
+    ["Colada",6000,"Crema de coco y sabores."],
+    ["Mojito",6500,"Menta, limón, almíbar y soda."],
+    ["Valle tropical",6500,"Mezcla frutal fresca y exótica."],
+    ["Playa del sol",6500,"Naranja, arándanos, durazno y frambuesa."],
+    ["Pineapple espresso",6500,"Espresso, piña, naranja, coco y soda. By Cris Parra."],
+  ]},
+  {t:"Refrescos", simple:true, items:[
+    ["Bebidas lata 350",3000],["Limonadas",4500],["Aguas con gas / sin gas",3000],
+  ]},
+];
+
+const $ = n => n.toLocaleString("es-CL");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function pintar(id, data){
+  const panel = document.getElementById(id);
+  // índice de secciones (sin repetir títulos)
+  const vistos = new Set();
+  let idx = '<nav class="indice">';
+  data.forEach((g,i)=>{ if(!vistos.has(g.t)){ vistos.add(g.t); idx += `<a href="#${id}-${i}">${esc(g.t)}</a>`; }});
+  idx += '</nav>';
+
+  let html = '<div class="grupos">';
+  let ultimo = null;
+  data.forEach((g,i)=>{
+    html += `<div class="grupo rev ${g.simple?'simple':''}" id="${id}-${i}">`;
+    if (g.t !== ultimo || !g.sub) html += `<h3>${esc(g.t)}</h3>`;
+    ultimo = g.t;
+    if (g.sub) html += `<h4>${esc(g.sub)}</h4>`;
+    if (g.nota) html += `<p class="nota">${esc(g.nota)}</p>`;
+    (g.items||[]).forEach(([n,p,d,m])=>{
+      html += `<div class="item"><div class="fila"><span class="nombre">${esc(n)}</span><span class="puntos"></span><span class="precio">$${$(p)}</span></div>`;
+      if (d) html += `<p class="desc">${esc(d)}</p>`;
+      if (m) html += `<p class="marida">${esc(m)}</p>`;
+      html += `</div>`;
+    });
+    if (g.lista){
+      if (g.lista.t) html += `<h4>${esc(g.lista.t)}</h4>`;
+      html += '<ul class="lista">' + g.lista.l.map(x=>`<li>${esc(x)}</li>`).join('') + '</ul>';
+    }
+    if (g.franja) html += `<p class="franja">${esc(g.franja)}</p>`;
+    html += `</div>`;
+  });
+  html += '</div>';
+  panel.innerHTML = idx + html;
+}
+pintar("cocina", COCINA);
+pintar("barra", BARRA);
+
+/* pestañas */
+const tabs = document.querySelectorAll(".tab");
+function abrir(nombre){
+  tabs.forEach(t=>{
+    const on = t.getAttribute("aria-controls")===nombre;
+    t.setAttribute("aria-selected", on);
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  observar();
+}
+tabs.forEach(t=>t.addEventListener("click",()=>abrir(t.getAttribute("aria-controls"))));
+document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>abrir(a.dataset.tab)));
+if (location.hash==="#barra") abrir("barra");
+
+/* nav sólida al bajar */
+const nav = document.getElementById("nav");
+const alBajar = ()=>nav.classList.toggle("solida", scrollY > innerHeight*0.6);
+addEventListener("scroll", alBajar, {passive:true}); alBajar();
+
+/* aparecer suave */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add("ver"); io.unobserve(e.target); }
+}),{rootMargin:"0px 0px -8% 0px"}) : null;
+function observar(){ document.querySelectorAll(".rev:not(.ver)").forEach(el=> io ? io.observe(el) : el.classList.add("ver")); }
+observar();
+</script>
+</body>
+</html>
