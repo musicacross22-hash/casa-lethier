@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casa Luthier · Concepción</title>
+<meta name="claude:search" content="Sitio web oscuro y minimalista de un restobar con cervecería propia. Muestra la carta de cocina y de barra en pestañas, con precios y maridajes de cerveza, el horario, la dirección y redes sociales. Incluye un formulario de reserva que arma un mensaje para WhatsApp.">
 <meta name="description" content="Casa Luthier — Comer con identidad, beber local y quedarse un rato más. Ongolmo 155, Barrio Plaza Perú, Concepción.">
 <meta name="theme-color" content="#0e0e0e">
 <link rel="icon" href="img/logo-negro.png">
@@ -487,8 +488,9 @@ f.addEventListener("submit", e=>{
   if (d.ocasion) lineas.push(`• Ocasión: ${d.ocasion}`);
   if (String(d.comentarios||"").trim()) lineas.push(`• Comentarios: ${d.comentarios.trim()}`);
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lineas.join("\n"))}`;
-  aviso.textContent = WHATSAPP ? "Abriendo WhatsApp…" : "Abriendo WhatsApp (número del local pendiente).";
-  window.open(url, "_blank", "noopener");
+  let w = null; try { w = window.open(url, "_blank", "noopener"); } catch(_) {}
+  aviso.innerHTML = `<a class="btn" href="${url}" target="_blank" rel="noopener">Abrir WhatsApp</a>` +
+    (WHATSAPP ? "" : " <span>Número del local pendiente.</span>");
 });
 </script>
 </body>
